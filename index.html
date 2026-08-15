@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Control de Actividades — La Estación Media</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <div>
+        <h1>Control de Actividades</h1>
+        <p>La Estación Media</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <a id="sheetLink" href="#" target="_blank" rel="noopener" class="btn btn-ghost">Abrir Sheet</a>
+      <div id="signinArea"></div>
+      <span id="userInfo" class="user-info"></span>
+    </div>
+  </header>
+
+  <main id="app">
+    <section id="signedOutView" class="empty-state">
+      <h2>Inicia sesión con Google</h2>
+      <p>Necesitas iniciar sesión con la cuenta de Google dueña de la Sheet de control para leer y actualizar las actividades.</p>
+    </section>
+
+    <section id="signedInView" class="hidden">
+      <div class="toolbar">
+        <div id="globalCounts" class="global-counts"></div>
+        <div class="toolbar-actions">
+          <button id="refreshBtn" class="btn btn-ghost">↻ Actualizar</button>
+          <button id="addActivityBtn" class="btn btn-primary">+ Nueva actividad</button>
+        </div>
+      </div>
+      <div id="loadingMsg" class="loading hidden">Cargando actividades…</div>
+      <div id="errorMsg" class="error hidden"></div>
+      <div id="clientBoard" class="client-board"></div>
+    </section>
+  </main>
+
+  <!-- Modal: nueva / editar actividad -->
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <h3 id="modalTitle">Nueva actividad</h3>
+      <form id="activityForm">
+        <input type="hidden" id="f_id" />
+        <label>Cliente
+          <select id="f_cliente" required></select>
+        </label>
+        <label>Actividad
+          <input type="text" id="f_actividad" required placeholder="Ej: Grabación reel producto X" />
+        </label>
+        <label>Tipo
+          <input type="text" id="f_tipo" placeholder="Ej: Contenido, Pauta, Audiovisual, CRM..." />
+        </label>
+        <label>Responsable
+          <input type="text" id="f_responsable" placeholder="Ej: Jose Villa" />
+        </label>
+        <div class="form-row">
+          <label>Fecha planeada
+            <input type="date" id="f_fecha_planeada" />
+          </label>
+          <label>Fecha real
+            <input type="date" id="f_fecha_real" />
+          </label>
+        </div>
+        <label>Estado
+          <select id="f_estado">
+            <option value="Pendiente">🟡 Pendiente</option>
+            <option value="A tiempo">🟢 A tiempo</option>
+            <option value="Atrasada">🔴 Atrasada</option>
+          </select>
+        </label>
+        <label>Notas
+          <textarea id="f_notas" rows="2" placeholder="Contexto adicional, bloqueos, etc."></textarea>
+        </label>
+        <label>Link entregable (Drive)
+          <input type="url" id="f_link" placeholder="https://drive.google.com/..." />
+        </label>
+        <div class="modal-actions">
+          <button type="button" id="cancelBtn" class="btn btn-ghost">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
