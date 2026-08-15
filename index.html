@@ -24,6 +24,8 @@
   </header>
 
   <main id="app">
+    <div id="errorMsg" class="error hidden"></div>
+
     <section id="signedOutView" class="empty-state">
       <h2>Inicia sesión con Google</h2>
       <p>Necesitas iniciar sesión con la cuenta de Google dueña de la Sheet de control para leer y actualizar las actividades.</p>
@@ -38,7 +40,6 @@
         </div>
       </div>
       <div id="loadingMsg" class="loading hidden">Cargando actividades…</div>
-      <div id="errorMsg" class="error hidden"></div>
       <div id="clientBoard" class="client-board"></div>
     </section>
   </main>
